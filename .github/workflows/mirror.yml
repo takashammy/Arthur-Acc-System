@@ -1,0 +1,15 @@
+name: Copy to the other account
+on:
+  push:
+    branches: [main]
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push to the other account
+        run: |
+          git remote add mirror https://x-access-token:${{ secrets.MIRROR_TOKEN }}@github.com/ALservicesCompany/Account-system-mirror.git
+          git push mirror HEAD:main
